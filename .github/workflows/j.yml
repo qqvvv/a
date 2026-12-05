@@ -46,7 +46,14 @@ jobs:
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
 
             if [ ! -f "$dest/README.md" ]; then
-              printf '---\ntitle: %s\nlayout: default\n---\n\n# %s\n' "$target" "$target" > "$dest/README.md"
+              {
+                echo "---"
+                echo "title: $target"
+                echo "layout: default"
+                echo "---"
+                echo ""
+                echo "# $target"
+              } > "$dest/README.md"
             fi
           done
 
