@@ -19,12 +19,7 @@ jobs:
           cp -r data-temp/* ./
           rm -rf data-temp
       
-      # 构建
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 3.1
-          bundler-cache: true
-          
+      # 构建   
       - name: Build Jekyll
         run: bundle exec jekyll build --safe
         
