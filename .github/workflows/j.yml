@@ -39,7 +39,7 @@ jobs:
           
           repos=(
             "https://github.com/qqvvv/r.git|d|"
-            "https://github.com/qqvvv/gitJournal.git|posts|journal"
+            "https://github.com/qqvvv/gitJournal.git|.|j"
           )
           
           # ✨ 改为项目根目录的相对路径
