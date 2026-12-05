@@ -16,7 +16,7 @@ jobs:
           git clone --depth 1 --filter=blob:none --sparse \
             https://github.com/qqvvv/r data-temp
           git -C data-temp sparse-checkout set docs
-          cp -r data-temp/docs/* ./
+          cp -r data-temp/* ./
           rm -rf data-temp
       
       # 构建
