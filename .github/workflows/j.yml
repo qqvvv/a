@@ -61,7 +61,7 @@ title: ${target}
 layout: default
 ---
 # ${target}
-EOF
+'EOF'
             fi
           done
       
