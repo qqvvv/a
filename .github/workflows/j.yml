@@ -15,9 +15,7 @@ jobs:
             "https://github.com/qqvvv/r.git|d|"
             "https://github.com/qqvvv/gitJournal.git|.|j"
           )
-          
-          mkdir -p src/site/notes
-          
+
           for repo in "${repos[@]}"; do
             IFS='|' read -r url source target <<< "$repo"
             reponame=$(basename "$url" .git)
@@ -26,7 +24,7 @@ jobs:
             git clone --depth 1 --filter=blob:none --sparse "$url" "$repodir"
             git -C "$repodir" sparse-checkout set "$source"
             
-            dest="src/site/notes${target:+/$target}"
+            dest="./${target:+/$target}"
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/"
           done
@@ -37,7 +35,7 @@ jobs:
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
-          source: src/site/notes
+          source: ./
           destination: ./_site
       
       - name: Upload artifact
