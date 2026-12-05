@@ -1,30 +1,44 @@
-# .github/workflows/jekyll.yml
-name: Build Jekyll
-on:
-  push:
-    branches: [ main ]
-  pull_request:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
       
-      # 预处理：克隆共享数据
-      - name: Clone shared data
+      # ✨ 添加这一步：克隆 repositories（放在这里）
+      - name: Clone notes with sparse-checkout
         run: |
-          git clone --depth 1 --filter=blob:none --sparse \
-            https://github.com/qqvvv/r data-temp
-          git -C data-temp sparse-checkout set docs
-          cp -r data-temp/* ./
-          rm -rf data-temp
+          tmpdir=$(mktemp -d)
+          trap "rm -rf $tmpdir" EXIT
+          
+          repos=(
+            "https://github.com/qqvvv/r.git|d|"
+            "https://github.com/qqvvv/gitJournal.git|.|j"
+          )
+          
+          mkdir -p src/site/notes
+          
+          for repo in "${repos[@]}"; do
+            IFS='|' read -r url source target <<< "$repo"
+            reponame=$(basename "$url" .git)
+            repodir="$tmpdir/$reponame"
+            
+            git clone --depth 1 --filter=blob:none --sparse "$url" "$repodir"
+            git -C "$repodir" sparse-checkout set "$source"
+            
+            dest="src/site/notes${target:+/$target}"
+            mkdir -p "$dest"
+            cp -r "$repodir/$source"/* "$dest/"
+          done
       
-      # 构建   
-      - name: Build Jekyll
-        run: bundle exec jekyll build --safe
-        
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
+          source: ./
+          destination: ./_site
+      
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
