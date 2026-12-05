@@ -8,8 +8,8 @@ theme: null
 #   dist: false
 #   shortcodes: true
 
-readme_index:
-  with_frontmatter: true
+# readme_index:
+  # with_frontmatter: true
 
 plugins:
   - jemoji
