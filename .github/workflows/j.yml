@@ -28,7 +28,8 @@ jobs:
 
           repos=(
             "https://github.com/qqvvv/r.git|d|r-notes"
-            "https://github.com/qqvvv/gitJournal.git|.|j"
+            "https://bitbucket.org/ap/p.git|.|p"
+            "https://gitlab.com/fscarmen/warp_unlock.git|.|w"
           )
 
           mkdir -p ./notes
@@ -44,13 +45,18 @@ jobs:
             dest="./notes/${target}"
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
-          done
 
-      - name: Copy README.md if missing
-        run: |
-          if [ ! -f "./notes/j/README.md" ] && [ -f "./notes/r-notes/README.md" ]; then
-            cp "./notes/r-notes/README.md" "./notes/j/README.md"
-          fi
+            if [ ! -f "$dest/README.md" ]; then
+              {
+                echo "---"
+                echo "title: $target"
+                echo "layout: default"
+                echo "---"
+                echo ""
+                echo "# $target"
+              } > "$dest/README.md"
+            fi
+          done
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
