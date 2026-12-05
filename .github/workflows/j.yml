@@ -1,74 +1,72 @@
+# Sample workflow for building and deploying a Jekyll site to GitHub Pages
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
+  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
+  # Build job
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # ✨ sparse-checkout
       - name: Clone notes with sparse-checkout
         run: |
           tmpdir=$(mktemp -d)
           trap "rm -rf $tmpdir" EXIT
-
+          
           repos=(
-            "https://github.com/qqvvv/r.git|d|r-notes"
-            "https://github.com/qqvvv/gitJournal.git|.|j"
+            "https://github.com/qqvvv/r.git|d|"
           )
-
+          
+          # ✨ 改为项目根目录的相对路径
           mkdir -p ./notes
-
+          
           for repo in "${repos[@]}"; do
             IFS='|' read -r url source target <<< "$repo"
             reponame=$(basename "$url" .git)
             repodir="$tmpdir/$reponame"
-
+            
             git clone --depth 1 --filter=blob:none --sparse "$url" "$repodir"
             git -C "$repodir" sparse-checkout set "$source"
-
-            dest="./notes/${target}"
+            
+            # ✨ 改为根目录下
+            dest="./notes${target:+/$target}"
             mkdir -p "$dest"
-            cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
-
-            if [ ! -f "$dest/README.md" ]; then
-              {
-                echo "---"
-                echo "title: $target"
-                echo "layout: default"
-                echo "---"
-                echo ""
-                echo "# $target"
-              } > "$dest/README.md"
-            fi
+            cp -r "$repodir/$source"/* "$dest/"
           done
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
+  # Deployment job
   deploy:
     environment:
       name: github-pages
