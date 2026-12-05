@@ -43,7 +43,7 @@ jobs:
           )
           
           # ✨ 改为项目根目录的相对路径
-          mkdir -p ./notes
+          # mkdir -p ./notes
           
           for repo in "${repos[@]}"; do
             IFS='|' read -r url source target <<< "$repo"
@@ -54,7 +54,7 @@ jobs:
             git -C "$repodir" sparse-checkout set "$source"
             
             # ✨ 改为根目录下
-            dest="./notes${target:+/$target}"
+            dest="./${target:+/$target}"
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/"
           done
