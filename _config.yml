@@ -8,7 +8,7 @@ theme: null
 #   dist: false
 #   shortcodes: true
 
-# readme_index:
+readme_index:
   # with_frontmatter: true
 
 plugins:
