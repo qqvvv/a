@@ -55,7 +55,7 @@ jobs:
             
             # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              cp "$repodir/$source"/d/README.md" "$dest/README.md"
+              cp "$repodir/$source/d/README.md" "$dest/README.md"
             fi
           done
 
