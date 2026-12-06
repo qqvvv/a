@@ -29,7 +29,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # ✨ clone sparse-checkout
       - name: Clone notes with sparse-checkout
         run: |
           tmpdir=$(mktemp -d)
@@ -37,8 +36,7 @@ jobs:
           
           repos=(
             "https://github.com/qqvvv/r.git|d|r-notes"
-            "https://github.com/h01000110/h01000110.github.io.git|_posts|h"
-            "https://github.com/h01000110/windows-95.git|_posts|w"
+            "https://github.com/qqvvv/gitJournal.git|.|j"
           )
           
           mkdir -p ./notes
@@ -57,10 +55,10 @@ jobs:
             
             # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              printf '---\ntitle: %s\nlayout: default\n---\n\n# %s\n' "$target" "$target" > "$dest/README.md"
+              cp "$repodir/$source"/d/README.md" "$dest/README.md"
             fi
           done
-      # replace_cat_with_printf
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
