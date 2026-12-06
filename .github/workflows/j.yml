@@ -36,7 +36,7 @@ jobs:
           
           repos=(
             "https://github.com/qqvvv/r.git|d|r-notes"
-            "https://github.com/qqvvv/gitJournal.git|.|j"
+            "https://github.com/h01000110/windows-95.git|_posts|j"
           )
           
           mkdir -p ./notes
@@ -55,7 +55,7 @@ jobs:
             
             # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              cp "$repodir/$source/d/README.md" "$dest/README.md"
+              cp "$repodir/d/README.md" "$dest/README.md"
             fi
           done
 
