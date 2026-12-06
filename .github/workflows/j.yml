@@ -55,7 +55,12 @@ jobs:
 
             # ✨ 生成 README.md
             if [ ! -f "$dest/README.md" ]; then
-              printf "---\nsort: 1\n---\n# %s\n" "${target}" > "$dest/README.md"
+              {
+              printf "---\n"
+              printf "sort: %d\n" "$((++counter))"  # 递增数字
+              printf "---\n"
+              printf "# %s\n" "${target}"
+              } > "$dest/README.md"
             fi
           done
 
