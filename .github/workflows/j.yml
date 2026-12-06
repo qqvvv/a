@@ -35,7 +35,7 @@ jobs:
           trap "rm -rf $tmpdir" EXIT
           repos=(
             "https://github.com/qqvvv/r.git|d|r-notes"
-            "https://github.com/qqvvv/gitJournal.git|.|j"
+            "https://github.com/h01000110/windows-95.git|_posts|w"
           )
           mkdir -p ./notes
           for repo in "${repos[@]}"; do
