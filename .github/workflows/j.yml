@@ -57,7 +57,7 @@ jobs:
             if [ ! -f "$dest/README.md" ]; then
               {
                 printf "---\n"
-                printf "sort: %d\n" "$((++counter))"  # 递增数字
+                printf "sort: 1\n"
                 printf "---\n"
                 printf "# %s\n" "${target}"
               } > "$dest/README.md"
