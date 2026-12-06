@@ -57,12 +57,12 @@ jobs:
             
             # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              cat > "$dest/README.md" << 'EOF'
-              ---
-              title: ${target}
-              layout: default
-              ---
-              # ${target}
+              cat > "$dest/README.md" << EOF
+                ---
+                title: ${target}
+                layout: default
+                ---
+                # ${target}
               EOF
             fi
           done
