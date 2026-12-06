@@ -48,14 +48,13 @@ jobs:
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
             if [ ! -f "$dest/README.md" ]; then
-              {
-                echo "---"
-                echo "title: $target"
-                echo "layout: default"
-                echo "---"
-                echo ""
-                echo "# $target"
-              } > "$dest/README.md"
+              tee "$dest/README.md" > /dev/null << EOF
+              ---
+              title: j
+              layout: default
+              ---
+              # j
+              EOF
             fi
           done
 
