@@ -48,7 +48,7 @@ jobs:
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
             if [ ! -f "$dest/README.md" ]; then
-              tee "$dest/README.md" > /dev/null << EOF
+              tee "$dest/README.md" > /dev/null << 'EOF'
               ---
               title: j
               layout: default
