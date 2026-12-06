@@ -35,7 +35,7 @@ jobs:
           trap "rm -rf $tmpdir" EXIT
           
           repos=(
-            "https://github.com/qqvvv/r.git|d|r-notes"
+            "https://github.com/qqvvv/r.git|d|r"
             "https://github.com/h01000110/windows-95.git|_posts|j"
           )
           
@@ -55,7 +55,7 @@ jobs:
             
             # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              cp "./notes/d/README.md" "$dest/README.md"
+              cp "./notes/r/README.md" "$dest/README.md"
             fi
           done
 
