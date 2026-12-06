@@ -33,22 +33,35 @@ jobs:
         run: |
           tmpdir=$(mktemp -d)
           trap "rm -rf $tmpdir" EXIT
+          
           repos=(
             "https://github.com/qqvvv/r.git|d|r"
             "https://github.com/h01000110/windows-95.git|_posts|w"
           )
+          
           mkdir -p ./notes
+          
           for repo in "${repos[@]}"; do
             IFS='|' read -r url source target <<< "$repo"
             reponame=$(basename "$url" .git)
             repodir="$tmpdir/$reponame"
+            
             git clone --depth 1 --filter=blob:none --sparse "$url" "$repodir"
             git -C "$repodir" sparse-checkout set "$source"
+            
             dest="./notes/${target}"
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
+            
+            # ✨ 如果目标目录缺少 README.md，则生成一个
             if [ ! -f "$dest/README.md" ]; then
-              printf '---\ntitle: %s\nlayout: default\n---\n\n# %s\n' "$target" "$target" > "$dest/README.md"
+              cat > "$dest/README.md" << EOF
+              ---
+              title: ${target}
+              layout: default
+              ---
+              # ${target}
+              EOF
             fi
           done
 
