@@ -34,7 +34,7 @@ jobs:
           tmpdir=$(mktemp -d)
           trap "rm -rf $tmpdir" EXIT
           repos=(
-            "https://github.com/qqvvv/r.git|d|r-notes"
+            "https://github.com/qqvvv/r.git|d|r"
             "https://github.com/h01000110/windows-95.git|_posts|w"
           )
           mkdir -p ./notes
@@ -48,13 +48,7 @@ jobs:
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
             if [ ! -f "$dest/README.md" ]; then
-              tee "$dest/README.md" > /dev/null << 'EOF'
-              ---
-              title: j
-              layout: default
-              ---
-              # j
-              EOF
+              printf '---\ntitle: %s\nlayout: default\n---\n\n# %s\n' "$target" "$target" > "$dest/README.md"
             fi
           done
 
