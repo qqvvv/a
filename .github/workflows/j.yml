@@ -57,9 +57,9 @@ jobs:
             if [ ! -f "$dest/README.md" ]; then
               {
                 echo "---"
-                echo "sort: 1"
+                echo "sort: 0"
                 echo "---"
-                echo "# ${target}"
+                echo "# w"
               } > "$dest/README.md"
             fi
           done
