@@ -57,12 +57,10 @@ jobs:
             
             # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              cat > "$dest/README.md" << EOF
-              # ${target}
-              EOF
+              printf '---\ntitle: %s\nlayout: default\n---\n\n# %s\n' "$target" "$target" > "$dest/README.md"
             fi
           done
-      # cat > "$dest/README.md" << EOF
+      # replace_cat_with_printf
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
