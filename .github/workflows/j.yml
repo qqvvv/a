@@ -55,9 +55,7 @@ jobs:
             
             # ✨ 如果目标目录缺少 README.md，则生成一个
             if [ ! -f "$dest/README.md" ]; then
-              cat > "$dest/README.md" << 'MARKDOWN'
-              ${target}
-              MARKDOWN
+              cat > "$dest/README.md" << EOF ${target} EOF
             fi
 
       - name: Setup Pages
