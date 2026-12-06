@@ -56,17 +56,15 @@ jobs:
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
             
             # ✨ 生成缺失的 README.md
-            if [ ! -f "$dest/README.md" ]; then
-              cat > "$dest/README.md" << EOF
-                ---
-                title: ${target}
-                layout: default
-                ---
-                # ${target}
-              EOF
-            fi
+            cat > "$dest/README.md" << EOF
+            ---
+            title: ${target}
+            layout: default
+            ---
+            # ${target}
+            EOF
           done
-      # 
+      # remove if
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
