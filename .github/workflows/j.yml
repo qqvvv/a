@@ -22,45 +22,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Build job
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
-      # ✨ 添加这一步：克隆 repositories（放在这里）
+
+      # ✨ clone sparse-checkout
       - name: Clone notes with sparse-checkout
         run: |
           tmpdir=$(mktemp -d)
           trap "rm -rf $tmpdir" EXIT
+          
           repos=(
             "https://github.com/qqvvv/r.git|d|r-notes"
-            "https://github.com/qqvvv/gitJournal.git|.|j"
+            "https://github.com/h01000110/h01000110.github.io.git|_posts|h"
+            "https://github.com/h01000110/windows-95.git|_posts|w"
           )
+          
           mkdir -p ./notes
+          
           for repo in "${repos[@]}"; do
             IFS='|' read -r url source target <<< "$repo"
             reponame=$(basename "$url" .git)
             repodir="$tmpdir/$reponame"
+            
             git clone --depth 1 --filter=blob:none --sparse "$url" "$repodir"
             git -C "$repodir" sparse-checkout set "$source"
+            
             dest="./notes/${target}"
             mkdir -p "$dest"
             cp -r "$repodir/$source"/* "$dest/" 2>/dev/null || true
+            
+            # ✨ 生成缺失的 README.md
             if [ ! -f "$dest/README.md" ]; then
-              printf '---\ntitle: %s\nlayout: default\n---\n\n# %s\n' "$target" "$target" > "$dest/README.md"
+              cat > "$dest/README.md" << EOF
+              ---
+              title: ${target}
+              layout: default
+              ---
+              # ${target}
+              EOF
             fi
           done
-      
+      # 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-      
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
