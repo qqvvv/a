@@ -55,7 +55,7 @@ jobs:
 
             # ✨ 生成 README.md
             if [ ! -f "$dest/README.md" ]; then
-              printf "---\ntitle: %s\nlayout: default\n---\n\n# %s\n" "$target" "$target" > "$dest/README.md"
+              printf "---\nsort: 1\n---\n# %s\n" "${target}" > "$dest/README.md"
             fi
           done
 
